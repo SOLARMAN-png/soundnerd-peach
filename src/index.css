@@ -23,6 +23,7 @@ background-color: #101010;
 position: relative;
 }
 
+
 #introductionSection-text {
   font-family: 'Manrope', sans-serif;
 }
@@ -32,7 +33,6 @@ position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  /* margin: 0 5%; */
   margin: 0;
   padding: 0 5%;
   border-bottom: 0.5px solid lightgray;
@@ -86,11 +86,11 @@ position: relative;
   background-color: #101010;
   background-image: url(/homepage-headphone.png);
   background-repeat: no-repeat;
-  background-size: cover;
+  background-size: 120%;
   background-position: center;
   min-height: 250px;
   position: relative;
-}
+ }
 
 .introductionBanner-textDiv {
   width: 300px;
@@ -1093,6 +1093,9 @@ footer ul li a {
   background-color: white;
   position: fixed;
   top: 95px;
+  max-height: calc(100vh - 115px);
+  overflow-y: auto;
+  overflow-x: hidden;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   border-radius: 5px;
   z-index: 1001;
@@ -1159,8 +1162,9 @@ footer ul li a {
 }
 
 .cartInfo-editDivTwo {
-  /* background-color: #d87d4a; */
   display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .cartQuantity-editDiv {
@@ -1175,6 +1179,25 @@ footer ul li a {
 .cartQuantity-editDiv button {
   /* background-color: transparent; */
   padding: 0 5px;
+}
+
+.cartItem-deleteButton {
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  border: none;
+  background-color: transparent;
+  color: #555;
+  cursor: pointer;
+}
+
+.cartItem-deleteButton:hover {
+  color: #d87d4a;
+}
+
+.cartItem-deleteButton img {
+  width: 100%;
+  height: 100%;
 }
 
 .cartContent-footerDiv {
@@ -1796,19 +1819,19 @@ margin: 20px 0 40px 0;
   padding: 0;
   display: flex;
   flex-direction: row;
-  gap: 30px;
+  gap: 2%;
   box-sizing: border-box;
 }
 
 .featuredItem-sectionThree {
-  width: 50%;
+  width: 49%;
   background-color: aqua;
   height: 400px;
   border-radius: 10px;
 }
 
 .featuredItem-sectionFour {
-  width: 50%;
+  width: 49%;
   /* background-color: aquamarine; */
   height: 400px;
   border-radius: 10px;
@@ -1816,6 +1839,7 @@ margin: 20px 0 40px 0;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  margin-top: 0;
 }
 
 .featuredItem-sectionFourTextDiv { 
@@ -1900,7 +1924,8 @@ margin: 20px 0 40px 0;
 }
 
 .footer-nullDiv {
-  left: 3%;
+  margin-left: 3%;
+  left: 4%;
 }
 
 .desktopFooter-leftContent-textContainer {
@@ -2408,9 +2433,8 @@ footer {
 .desktop-productDetails-firstTwo-galleryContainer {
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: 20px;
   width: 50%;
-  /* background-color: green; */
 }
 
 .productDetails-galleryImageDiv {
@@ -2697,11 +2721,17 @@ box-sizing: border-box;
 
 
 
-.checkoutSummary-Div {
-  padding: 20px 20px 30px 20px;
-  height: 580px;    
-  /* background-color: red; */
+/* .checkoutSummary-Div {
+  padding: 20px 20px 10px 20px;
   margin-top: 20px;
+  height: 400px;
+  min-height: 950px;
+} */
+
+.checkoutSummary-Div {
+  padding: 20px;
+  margin-top: 20px;
+  height: auto;
 }
 
 .orderCost-container {

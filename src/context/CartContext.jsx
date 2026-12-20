@@ -33,6 +33,10 @@ export const CartProvider = ({ children }) => {
         setCart([]);
     };
 
+    const removeFromCart = (id) => {
+        setCart(prevCart => prevCart.filter(item => item.id !== id));
+    };
+
     const updateQuantity = (id, quantity) => {
         setCart(prevCart => prevCart.map(item => item.id === id ? { ...item, quantity: Math.max(1, quantity) } : item));
     };
@@ -46,7 +50,7 @@ export const CartProvider = ({ children }) => {
     };
 
     return (
-        <CartContext.Provider value={{ cart, addToCart, removeAll, updateQuantity, getTotalItems, getTotalPrice }}>
+        <CartContext.Provider value={{ cart, addToCart, removeAll, removeFromCart, updateQuantity, getTotalItems, getTotalPrice }}>
             {children}
         </CartContext.Provider>
     );

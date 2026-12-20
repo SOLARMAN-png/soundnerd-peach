@@ -10,7 +10,7 @@ const productDetailsPage = () => {
      const [suggestions, setSuggestions] = useState([])
      const [qty, setQty] = useState(1)
      const { id } = useParams()
-     const { addToCart, cart, getTotalItems, removeAll, updateQuantity, getTotalPrice } = useCart()
+    const { addToCart, cart, getTotalItems, removeAll, removeFromCart, updateQuantity, getTotalPrice } = useCart()
 
      useEffect(() => {
          if (!id) return
@@ -113,8 +113,11 @@ const productDetailsPage = () => {
                               <div className='cartQuantity-editDiv'>
                                 <button onClick={() => updateQuantity(item.id, item.quantity - 1)}>-</button>
                                 <p>{item.quantity}</p>
-                                <button onClick={() => updateQuantity(item.id, item.quantity + 1)}>+</button>
-                              </div>
+                                                                <button onClick={() => updateQuantity(item.id, item.quantity + 1)}>+</button>
+                                                            </div>
+                                                            <button className='cartItem-deleteButton' onClick={() => removeFromCart(item.id)} aria-label={`Remove ${item.name} from cart`}>
+                                                                <img src="/icon-trash.svg" alt="" />
+                                                            </button>
                           </div>
                         </div>
                       ))}

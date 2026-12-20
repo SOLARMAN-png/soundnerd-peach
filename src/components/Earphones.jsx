@@ -5,7 +5,7 @@ import { useCart } from '../context/CartContext';
 const EarphonesPage = () => {
     const [navOpen, setNavOpen] = useState(false);
     const [cartOpen, setCartOpen] = useState(false);
-    const { cart, getTotalItems, removeAll, updateQuantity, getTotalPrice } = useCart();
+    const { cart, getTotalItems, removeAll, removeFromCart, updateQuantity, getTotalPrice } = useCart();
     return (
         <div  className="earphonesPage-container">
             <div className="earphones-hero-section">
@@ -88,8 +88,11 @@ const EarphonesPage = () => {
                               <div className='cartQuantity-editDiv'>
                                 <button onClick={() => updateQuantity(item.id, item.quantity - 1)}>-</button>
                                 <p>{item.quantity}</p>
-                                <button onClick={() => updateQuantity(item.id, item.quantity + 1)}>+</button>
-                              </div>
+                                                                <button onClick={() => updateQuantity(item.id, item.quantity + 1)}>+</button>
+                                                            </div>
+                                                            <button className='cartItem-deleteButton' onClick={() => removeFromCart(item.id)} aria-label={`Remove ${item.name} from cart`}>
+                                                                <img src="/icon-trash.svg" alt="" />
+                                                            </button>
                           </div>
                         </div>
                       ))}
